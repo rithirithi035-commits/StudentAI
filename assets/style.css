@@ -1,0 +1,170 @@
+/* Modern UI using Glassmorphism and sleek Dark Mode */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Base background */
+.stApp {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background-color: rgba(15, 32, 39, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.css-1d391kg {
+    background-color: transparent !important;
+}
+
+/* Cards and Containers */
+div[data-testid="stVerticalBlock"] > div.stColumn {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+div[data-testid="stVerticalBlock"] > div.stColumn:hover {
+    transform: translateY(-5px);
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+.kpi-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: #00C9FF;
+}
+.kpi-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #92FE9D !important;
+}
+.kpi-card h2 {
+    margin: 10px 0 0 0;
+    font-size: 2rem;
+    color: white !important;
+}
+
+/* Buttons (used for clickable cards) */
+.stButton>button {
+    background: linear-gradient(90deg, #00C9FF 0%, #92FE9D 100%);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 15px;
+    padding: 0.8rem 2rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 201, 255, 0.3);
+    width: 100%;
+}
+
+.stButton>button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 201, 255, 0.5);
+    color: #000;
+}
+
+/* Headers */
+h1, h2, h3 {
+    color: #00C9FF !important;
+    font-weight: 700;
+}
+
+/* Inputs */
+.stTextInput>div>div>input, .stTextArea>div>div>textarea {
+    background: rgba(0,0,0,0.2) !important;
+    color: white !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: 10px !important;
+}
+
+.stTextInput>div>div>input:focus, .stTextArea>div>div>textarea:focus {
+    border-color: #00C9FF !important;
+    box-shadow: 0 0 10px rgba(0, 201, 255, 0.3) !important;
+}
+
+/* Chat Layout adjustments */
+/* Remove default backgrounds from chat messages */
+div[data-testid="stChatMessage"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* AI Message styling (Left) */
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]),
+div[data-testid="stChatMessage"]:has([aria-label="assistant"]) {
+    flex-direction: row;
+}
+
+/* User Message styling - Right aligned */
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]),
+div[data-testid="stChatMessage"]:has([aria-label="user"]) {
+    flex-direction: row-reverse;
+}
+
+div[data-testid="stChatMessageContent"] {
+    padding: 1rem !important;
+    border-radius: 15px !important;
+    max-width: 80% !important;
+}
+
+/* User Bubble Color */
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-user"]) div[data-testid="stChatMessageContent"],
+div[data-testid="stChatMessage"]:has([aria-label="user"]) div[data-testid="stChatMessageContent"] {
+    background: rgba(0, 201, 255, 0.1) !important;
+    border: 1px solid rgba(0, 201, 255, 0.2) !important;
+    border-top-right-radius: 0 !important;
+}
+
+/* AI Bubble Color */
+div[data-testid="stChatMessage"]:has([data-testid="chatAvatarIcon-assistant"]) div[data-testid="stChatMessageContent"],
+div[data-testid="stChatMessage"]:has([aria-label="assistant"]) div[data-testid="stChatMessageContent"] {
+    background: rgba(146, 254, 157, 0.1) !important;
+    border: 1px solid rgba(146, 254, 157, 0.2) !important;
+    border-top-left-radius: 0 !important;
+}
+
+/* Footer styling */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(15, 32, 39, 0.9);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #92FE9D;
+    font-size: 1rem;
+    font-weight: 600;
+    z-index: 9999;
+    letter-spacing: 0.5px;
+}
+
+/* Add padding to the main block to prevent footer overlap */
+.stApp > header {
+    background: transparent !important;
+}
+.main .block-container {
+    padding-bottom: 100px !important;
+}
